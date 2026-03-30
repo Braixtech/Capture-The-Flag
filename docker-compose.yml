@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      - SECRET_KEY=${SECRET_KEY:-supersecretkey}
+      - FLASK_ENV=production
+    volumes:
+      - ./instance:/app/instance
+      - ./uploads:/app/uploads
+      - ./static/images:/app/static/images
+    restart: unless-stopped
+
+  # Optional: Use MySQL instead of SQLite
+  # mysql:
+  #   image: mysql:8.0
+  #   environment:
+  #     MYSQL_ROOT_PASSWORD: rootpassword
+  #     MYSQL_DATABASE: horcrux
+  #     MYSQL_USER: ctfuser
+  #     MYSQL_PASSWORD: ctfpassword
+  #   volumes:
+  #     - mysql_data:/var/lib/mysql
+  #   restart: unless-stopped
+
+# volumes:
+#   mysql_data:
